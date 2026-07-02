@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Package, Tags, Users, LogOut, Settings, Menu, X, ClipboardList, FileText } from 'lucide-react';
+import { LayoutDashboard, Package, Tags, Users, LogOut, Settings, Menu, X, ClipboardList, FileText, ArrowLeft } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import Login from './Login';
 import './Admin.css';
@@ -77,10 +77,15 @@ const AdminLayout = () => {
           <Link to="/admin/settings" className={location.pathname === '/admin/settings' ? 'active' : ''} onClick={closeMenu}>
             <Settings size={20} /> Configuración
           </Link>
+        </nav>
+        <div className="admin-sidebar-footer">
+          <a href="/" className="admin-back-store">
+            <ArrowLeft size={20} /> Volver a la Tienda
+          </a>
           <a href="#" className="admin-logout" onClick={handleLogout}>
             <LogOut size={20} /> Cerrar Sesión
           </a>
-        </nav>
+        </div>
       </aside>
 
       <main className="admin-main">
