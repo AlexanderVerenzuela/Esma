@@ -10,10 +10,36 @@ import { useSite } from './context/SiteContext';
 import { Settings, X } from 'lucide-react';
 
 const PublicSite = () => {
-  const { isAdmin, isEditMode, setIsEditMode } = useSite();
+  const { isAdmin, isEditMode, setIsEditMode, loading } = useSite();
+  const [showOverlay, setShowOverlay] = React.useState(true);
+  const [fadeOut, setFadeOut] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!loading) {
+      setFadeOut(true);
+      const timer = setTimeout(() => {
+        setShowOverlay(false);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [loading]);
 
   return (
     <>
+      {showOverlay && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          backgroundColor: '#000',
+          zIndex: 99999,
+          opacity: fadeOut ? 0 : 1,
+          transition: 'opacity 1s ease-in-out',
+          pointerEvents: 'none'
+        }} />
+      )}
       <Navbar />
       <Hero />
       <Steps />
