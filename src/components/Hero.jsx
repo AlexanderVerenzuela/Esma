@@ -1,19 +1,13 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { MessageCircle } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { getTenantSlug } from '../supabaseClient';
 import EditableText from './editor/EditableText';
 import EditableImage from './editor/EditableImage';
 import './Hero.css';
 
 const Hero = () => {
   const container = useRef(null);
-  const [tenantSlug, setTenantSlug] = useState('default');
-
-  useEffect(() => {
-    setTenantSlug(getTenantSlug());
-  }, []);
 
   useGSAP(() => {
     gsap.fromTo('.hero-content > *', 
@@ -29,9 +23,7 @@ const Hero = () => {
     );
   }, { scope: container });
 
-  const waMessage = tenantSlug === 'demo'
-    ? 'Hola, quiero cotizar uniformes de fútbol'
-    : 'Hola Esma Sportwear, quiero cotizar uniformes';
+  const waMessage = 'Hola Esma Sportwear, quiero cotizar uniformes';
 
   return (
     <EditableImage 
@@ -45,7 +37,7 @@ const Hero = () => {
       <div className="hero-overlay"></div>
       <div className="container hero-content" ref={container}>
         <div className="pill-tag">
-          <span className="pill-dot"></span> <EditableText id="hero_tag" defaultText={tenantSlug === 'demo' ? "DEMO 2026" : "CATÁLOGO 2026"} />
+          <span className="pill-dot"></span> <EditableText id="hero_tag" defaultText="CATÁLOGO 2026" />
         </div>
         <EditableText 
           id="hero_title" 
