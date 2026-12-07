@@ -4,6 +4,66 @@
   background-color: var(--bg-dark);
 }
 
+.list-generator-admin {
+  padding: 0;
+}
+
+.design-selector-block {
+  border-top: 1px solid #222;
+  padding-top: 1.5rem;
+}
+
+.design-mode-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.design-tab {
+  background: #0a0a0a;
+  color: #aaa;
+  border: 1px solid #333;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.design-tab:hover {
+  border-color: #555;
+  color: #fff;
+}
+
+.design-tab.active {
+  background: rgba(var(--primary-rgb), 0.15);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.generator-select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: #050505;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.generator-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.2);
+}
+
+.generator-select option {
+  background-color: #111;
+}
+
 .generator-header {
   display: flex;
   justify-content: space-between;

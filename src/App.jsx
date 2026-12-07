@@ -33,9 +33,11 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<PublicSite />} />
+          <Route path="/armar-lista" element={<ListGenerator />} />
           <Route path="/armar-lista/:productId" element={<ListGenerator />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
+            <Route path="armar-lista" element={<ListGenerator isAdmin />} />
             <Route path="lists" element={<ListManager />} />
             <Route path="products" element={<ProductManager />} />
             <Route path="categories" element={<CategoryManager />} />

@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
-import { Download, Eye, X } from 'lucide-react';
+import { Download, Eye, X, Plus } from 'lucide-react';
 import * as XLSX from 'xlsx';
+import { extractPlayers, extractDesignLabel } from '../utils/teamListHelpers';
 import './Admin.css';
 
 const ListManager = () => {
@@ -47,7 +49,8 @@ const ListManager = () => {
   };
 
   const downloadExcel = (list) => {
-    const data = list.players_data.map((p, index) => ({
+    const players = extractPlayers(list.players_data);
+    const data = players.map((p, index) => ({
       'Nº': index + 1,
       'Talla': p.talla || '',
       'Nombre en Camiseta': p.nombre || '',
@@ -76,6 +79,13 @@ const ListManager = () => {
     <div className="admin-page">
       <div className="admin-header flex-between mb-4">
         <h2>Listas de Equipos Recibidas</h2>
+        <Link
+          to="/admin/armar-lista"
+          className="btn btn-solid-primary"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}
+        >
+          <Plus size={18} /> Armar Nueva Lista
+        </Link>
       </div>
 
       <div className="admin-table-container">
@@ -101,8 +111,8 @@ const ListManager = () => {
                 <td>{new Date(list.created_at).toLocaleDateString()}</td>
                 <td>{list.client_name}</td>
                 <td><strong>{list.team_name}</strong></td>
-                <td>{list.product ? list.product.name : 'Diseño eliminado'}</td>
-                <td>{list.players_data.length} jug.</td>
+                <td>{extractDesignLabel(list)}</td>
+                <td>{extractPlayers(list.players_data).length} jug.</td>
                 <td>
                   <button className="admin-btn" style={{ marginRight: '0.5rem' }} onClick={() => setSelectedList(list)}>
                     <Eye size={16} /> Ver
@@ -134,7 +144,9 @@ const ListManager = () => {
             <div style={{ padding: '1.5rem', borderBottom: '1px solid #333', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h3 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>Lista: {selectedList.team_name}</h3>
-                <p style={{ fontSize: '0.9rem', color: '#888' }}>Cliente: {selectedList.client_name} | {new Date(selectedList.created_at).toLocaleString()}</p>
+                <p style={{ fontSize: '0.9rem', color: '#888' }}>
+                  Cliente: {selectedList.client_name} | Diseño: <strong style={{ color: '#ddd' }}>{extractDesignLabel(selectedList)}</strong> | {new Date(selectedList.created_at).toLocaleString()}
+                </p>
               </div>
               <button onClick={() => setSelectedList(null)} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}>
                 <X size={24} />
@@ -153,7 +165,7 @@ const ListManager = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {selectedList.players_data.map((p, i) => (
+                  {extractPlayers(selectedList.players_data).map((p, i) => (
                     <tr key={i}>
                       <td style={{ color: '#888' }}>{i + 1}</td>
                       <td>{p.talla}</td>

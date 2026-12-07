@@ -32,9 +32,10 @@ const Navbar = () => {
         </div>
 
         <ul className={`nav-links ${isOpen ? 'active' : ''}`}>
-          <li><a href="#catalogo" onClick={toggleMenu}>Catálogo</a></li>
-          <li><a href="#equipos" onClick={toggleMenu}>Equipos</a></li>
-          <li><a href="#contacto" className="nav-btn" onClick={toggleMenu}>Contacto</a></li>
+          <li><a href="/#catalogo" onClick={() => setIsOpen(false)}>Catálogo</a></li>
+          <li><a href="/#equipos" onClick={() => setIsOpen(false)}>Equipos</a></li>
+          <li><Link to="/armar-lista" onClick={() => setIsOpen(false)}>Armar Lista</Link></li>
+          <li><a href="/#contacto" className="nav-btn" onClick={() => setIsOpen(false)}>Contacto</a></li>
         </ul>
       </div>
     </nav>

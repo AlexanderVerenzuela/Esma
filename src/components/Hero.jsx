@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { MessageCircle, ClipboardList } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import EditableText from './editor/EditableText';
@@ -51,9 +52,14 @@ const Hero = () => {
           as="p" 
           className="hero-subtitle" 
         />
-        <a href={`https://wa.me/51943396733?text=${encodeURIComponent(waMessage)}`} className="btn btn-primary" target="_blank" rel="noreferrer">
-          <MessageCircle size={20} /> <EditableText id="hero_btn" defaultText="COTIZAR POR WHATSAPP" />
-        </a>
+        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <a href={`https://wa.me/51943396733?text=${encodeURIComponent(waMessage)}`} className="btn btn-primary" target="_blank" rel="noreferrer">
+            <MessageCircle size={20} /> <EditableText id="hero_btn" defaultText="COTIZAR POR WHATSAPP" />
+          </a>
+          <Link to="/armar-lista" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <ClipboardList size={20} /> ARMAR LISTA
+          </Link>
+        </div>
       </div>
     </EditableImage>
   );
